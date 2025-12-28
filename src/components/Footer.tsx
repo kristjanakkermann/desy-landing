@@ -13,10 +13,10 @@ export default function Footer() {
           {/* Logo & Description */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-[var(--primary)] flex items-center justify-center">
                 <span className="text-white font-bold text-sm">D</span>
               </div>
-              <span className="text-xl font-bold gradient-text">DESY</span>
+              <span className="text-xl font-bold text-[var(--primary)]">DESY</span>
             </div>
             <p className="text-[var(--foreground-muted)] text-sm max-w-sm">
               AI-powered design system generator for vibecoders. Create coherent, brand-aligned design systems through specialized AI agents.
@@ -26,7 +26,7 @@ export default function Footer() {
                 href="https://twitter.com/desy_ee"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors"
+                className="text-[var(--foreground-muted)] hover:text-[var(--primary)] transition-colors"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -36,7 +36,7 @@ export default function Footer() {
                 href="https://github.com/desy-ee"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors"
+                className="text-[var(--foreground-muted)] hover:text-[var(--primary)] transition-colors"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -44,7 +44,7 @@ export default function Footer() {
               </motion.a>
               <motion.a
                 href="mailto:hello@desy.ee"
-                className="text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors"
+                className="text-[var(--foreground-muted)] hover:text-[var(--primary)] transition-colors"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
               >

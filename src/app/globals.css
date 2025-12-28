@@ -1,33 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  /* Bold & Colorful Theme for DESY */
-  --primary: #6366f1; /* Indigo */
-  --primary-dark: #4f46e5;
-  --secondary: #f97316; /* Orange */
-  --secondary-dark: #ea580c;
-  --accent: #06b6d4; /* Cyan */
-  --accent-dark: #0891b2;
+  /* DESY Flat Color Palette */
+  --electric-sapphire: #4164FF;
+  --maya-blue: #7CC3FF;
+  --sunflower-gold: #FFBA25;
+  --tiger-flame: #FE6237;
 
-  --background: #0f0f1a;
-  --background-secondary: #1a1a2e;
-  --background-card: #16162a;
+  /* Semantic mappings */
+  --primary: #4164FF;
+  --primary-light: #7CC3FF;
+  --accent: #FFBA25;
+  --highlight: #FE6237;
 
-  --foreground: #f8fafc;
-  --foreground-muted: #94a3b8;
+  --background: #000000;
+  --background-secondary: #0a0a0a;
+  --background-card: #111111;
+
+  --foreground: #ffffff;
+  --foreground-muted: #9ca3af;
 
   --success: #22c55e;
-  --warning: #eab308;
-  --error: #ef4444;
+  --warning: #FFBA25;
+  --error: #FE6237;
 }
 
 @theme inline {
   --color-primary: var(--primary);
-  --color-primary-dark: var(--primary-dark);
-  --color-secondary: var(--secondary);
-  --color-secondary-dark: var(--secondary-dark);
+  --color-primary-light: var(--primary-light);
   --color-accent: var(--accent);
-  --color-accent-dark: var(--accent-dark);
+  --color-highlight: var(--highlight);
   --color-background: var(--background);
   --color-background-secondary: var(--background-secondary);
   --color-background-card: var(--background-card);
@@ -55,42 +57,40 @@ body {
   min-height: 100vh;
 }
 
-/* Gradient text utility */
-.gradient-text {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Colored text utilities - NO GRADIENTS */
+.text-primary {
+  color: var(--primary);
 }
 
-/* Gradient border utility */
-.gradient-border {
+.text-accent {
+  color: var(--accent);
+}
+
+.text-highlight {
+  color: var(--highlight);
+}
+
+/* Card with colored border */
+.card-border {
   position: relative;
   background: var(--background-card);
   border-radius: 1rem;
+  border: 2px solid var(--primary);
 }
 
-.gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 2px;
+.card-border-accent {
+  border-color: var(--accent);
+}
+
+.card-border-highlight {
+  border-color: var(--highlight);
+}
+
+/* Simple border card */
+.simple-card {
+  background: var(--background-card);
   border-radius: 1rem;
-  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Glow effects */
-.glow-primary {
-  box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
-}
-
-.glow-secondary {
-  box-shadow: 0 0 40px rgba(249, 115, 22, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Animation utilities */
@@ -99,15 +99,6 @@ body {
   50% { transform: translateY(-10px); }
 }
 
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
-}
-
 .animate-float {
   animation: float 3s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
 }

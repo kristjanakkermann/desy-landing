@@ -9,11 +9,10 @@ const designSystemPreview = `# Brand Design System
 ## Foundations
 
 ### Colors
-- Primary: #6366f1 (Indigo)
-- Secondary: #f97316 (Orange)
-- Accent: #06b6d4 (Cyan)
-- Background: #0f0f1a
-- Text: #f8fafc
+- Primary: #4164FF (Electric Sapphire)
+- Secondary: #7CC3FF (Maya Blue)
+- Accent: #FFBA25 (Sunflower Gold)
+- Highlight: #FE6237 (Tiger Flame)
 
 ### Typography
 - Heading: Geist Sans, 700
@@ -82,7 +81,7 @@ export default function WhatYouGet() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            What You <span className="gradient-text">Get</span>
+            What You <span className="text-[var(--accent)]">Get</span>
           </h2>
           <p className="text-lg text-[var(--foreground-muted)] max-w-2xl mx-auto">
             Two powerful outputs that make AI coding agents actually understand your design system.
@@ -96,7 +95,7 @@ export default function WhatYouGet() {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="gradient-border p-6"
+            className="simple-card p-6 border-2 border-[var(--primary)]"
           >
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
@@ -134,12 +133,12 @@ export default function WhatYouGet() {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="gradient-border p-6"
+            className="simple-card p-6 border-2 border-[var(--highlight)]"
           >
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[var(--secondary)]/20 flex items-center justify-center">
-                  <Blocks className="w-5 h-5 text-[var(--secondary)]" />
+                <div className="w-10 h-10 rounded-lg bg-[var(--highlight)]/20 flex items-center justify-center">
+                  <Blocks className="w-5 h-5 text-[var(--highlight)]" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-[var(--foreground)]">Component Library</h3>
@@ -170,10 +169,10 @@ export default function WhatYouGet() {
             <div className="mt-4 p-4 bg-[var(--background)] rounded-lg">
               <p className="text-xs text-[var(--foreground-muted)] mb-3">Live preview:</p>
               <div className="flex flex-wrap gap-2">
-                <button className="px-4 py-2 bg-gradient-to-r from-[var(--primary)] to-[var(--primary-dark)] text-white rounded-lg text-sm font-semibold">
+                <button className="px-4 py-2 bg-[var(--primary)] text-white rounded-lg text-sm font-semibold">
                   Primary
                 </button>
-                <button className="px-4 py-2 bg-[var(--secondary)] text-white rounded-lg text-sm font-semibold">
+                <button className="px-4 py-2 bg-[var(--highlight)] text-white rounded-lg text-sm font-semibold">
                   Secondary
                 </button>
                 <button className="px-4 py-2 border border-white/20 text-[var(--foreground)] rounded-lg text-sm font-semibold">

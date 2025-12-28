@@ -10,13 +10,14 @@ const wizardSteps = [
     title: "Color Palette",
     icon: Palette,
     description: "AI generates semantic color tokens",
+    color: "#4164FF",
     preview: (
       <div className="flex gap-2">
-        <div className="w-8 h-8 rounded-lg bg-indigo-500" title="Primary" />
-        <div className="w-8 h-8 rounded-lg bg-orange-500" title="Secondary" />
-        <div className="w-8 h-8 rounded-lg bg-cyan-500" title="Accent" />
-        <div className="w-8 h-8 rounded-lg bg-slate-700" title="Neutral" />
-        <div className="w-8 h-8 rounded-lg bg-green-500" title="Success" />
+        <div className="w-8 h-8 rounded-lg bg-[#4164FF]" title="Primary" />
+        <div className="w-8 h-8 rounded-lg bg-[#7CC3FF]" title="Secondary" />
+        <div className="w-8 h-8 rounded-lg bg-[#FFBA25]" title="Accent" />
+        <div className="w-8 h-8 rounded-lg bg-[#FE6237]" title="Highlight" />
+        <div className="w-8 h-8 rounded-lg bg-[#22c55e]" title="Success" />
       </div>
     ),
   },
@@ -25,6 +26,7 @@ const wizardSteps = [
     title: "Typography",
     icon: Type,
     description: "Font scales & text styles",
+    color: "#7CC3FF",
     preview: (
       <div className="space-y-1">
         <p className="text-lg font-bold text-white">Heading</p>
@@ -38,13 +40,14 @@ const wizardSteps = [
     title: "Spacing & Grid",
     icon: Layout,
     description: "Consistent spacing tokens",
+    color: "#FFBA25",
     preview: (
       <div className="flex items-end gap-1">
-        <div className="w-4 h-2 bg-indigo-500/50 rounded-sm" />
-        <div className="w-4 h-4 bg-indigo-500/60 rounded-sm" />
-        <div className="w-4 h-6 bg-indigo-500/70 rounded-sm" />
-        <div className="w-4 h-8 bg-indigo-500/80 rounded-sm" />
-        <div className="w-4 h-10 bg-indigo-500 rounded-sm" />
+        <div className="w-4 h-2 bg-[#FFBA25]/50 rounded-sm" />
+        <div className="w-4 h-4 bg-[#FFBA25]/60 rounded-sm" />
+        <div className="w-4 h-6 bg-[#FFBA25]/70 rounded-sm" />
+        <div className="w-4 h-8 bg-[#FFBA25]/80 rounded-sm" />
+        <div className="w-4 h-10 bg-[#FFBA25] rounded-sm" />
       </div>
     ),
   },
@@ -53,10 +56,11 @@ const wizardSteps = [
     title: "Components",
     icon: Box,
     description: "Buttons, inputs, cards & more",
+    color: "#FE6237",
     preview: (
       <div className="flex gap-2 items-center">
-        <button className="px-3 py-1.5 bg-indigo-500 text-white text-xs rounded-md">Button</button>
-        <div className="px-2 py-1 bg-slate-700 text-slate-300 text-xs rounded border border-slate-600">Input</div>
+        <button className="px-3 py-1.5 bg-[#4164FF] text-white text-xs rounded-md">Button</button>
+        <div className="px-2 py-1 bg-slate-800 text-slate-300 text-xs rounded border border-slate-600">Input</div>
       </div>
     ),
   },
@@ -71,18 +75,17 @@ export default function WizardPreview() {
       setCompleted([...completed, activeStep]);
       setActiveStep(activeStep + 1);
     } else {
-      // Reset for demo
       setCompleted([]);
       setActiveStep(0);
     }
   };
 
   return (
-    <div className="gradient-border p-6 glow-primary">
+    <div className="simple-card p-6 border-2 border-[var(--primary)]">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-[var(--secondary)]" />
+          <Sparkles className="w-5 h-5 text-[var(--accent)]" />
           <span className="font-semibold text-[var(--foreground)]">DESY Wizard</span>
         </div>
         <span className="text-xs text-[var(--foreground-muted)]">
@@ -95,11 +98,10 @@ export default function WizardPreview() {
         {wizardSteps.map((step, index) => (
           <div
             key={step.id}
-            className={`h-1 flex-1 rounded-full transition-colors ${
-              index <= activeStep
-                ? "bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)]"
-                : "bg-white/10"
-            }`}
+            className="h-1 flex-1 rounded-full transition-colors"
+            style={{
+              backgroundColor: index <= activeStep ? step.color : "rgba(255,255,255,0.1)",
+            }}
           />
         ))}
       </div>
@@ -115,13 +117,15 @@ export default function WizardPreview() {
             <button
               key={step.id}
               onClick={() => setActiveStep(index)}
-              className={`flex items-center justify-center w-10 h-10 rounded-lg transition-all ${
-                isActive
-                  ? "bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white"
+              className="flex items-center justify-center w-10 h-10 rounded-lg transition-all"
+              style={{
+                backgroundColor: isActive
+                  ? step.color
                   : isCompleted
-                  ? "bg-[var(--success)]/20 text-[var(--success)]"
-                  : "bg-white/5 text-[var(--foreground-muted)] hover:bg-white/10"
-              }`}
+                  ? "rgba(34, 197, 94, 0.2)"
+                  : "rgba(255,255,255,0.05)",
+                color: isActive ? "#fff" : isCompleted ? "#22c55e" : "#9ca3af",
+              }}
             >
               {isCompleted ? <Check className="w-5 h-5" /> : <Icon className="w-5 h-5" />}
             </button>
@@ -154,7 +158,8 @@ export default function WizardPreview() {
       {/* Action button */}
       <motion.button
         onClick={handleNext}
-        className="w-full py-3 bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] rounded-lg text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+        className="w-full py-3 rounded-lg text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+        style={{ backgroundColor: wizardSteps[activeStep].color }}
         whileHover={{ scale: 1.01 }}
         whileTap={{ scale: 0.99 }}
       >

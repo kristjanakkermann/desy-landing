@@ -46,7 +46,7 @@ export default function SignupForm() {
     <section id="signup" className="py-24 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--primary)]/10 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[var(--primary)] rounded-full opacity-5 blur-3xl" />
       </div>
 
       <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -54,16 +54,16 @@ export default function SignupForm() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="gradient-border p-8 sm:p-12 text-center glow-primary"
+          className="simple-card p-8 sm:p-12 text-center border-2 border-[var(--primary)]"
         >
           {/* Icon */}
-          <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-[var(--primary)] flex items-center justify-center">
             <Mail className="w-8 h-8 text-white" />
           </div>
 
           {/* Header */}
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Be First to Try <span className="gradient-text">DESY</span>
+            Be First to Try <span className="text-[var(--primary)]">DESY</span>
           </h2>
           <p className="text-lg text-[var(--foreground-muted)] mb-8 max-w-lg mx-auto">
             Join the waitlist and get early access to the AI-powered design system generator built for vibecoders.
@@ -92,14 +92,14 @@ export default function SignupForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="w-full px-4 py-3 bg-[var(--background)] border border-white/10 rounded-xl text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:outline-none focus:border-[var(--primary)]/50 transition-colors"
+                  className="w-full px-4 py-3 bg-[var(--background)] border border-white/10 rounded-xl text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:outline-none focus:border-[var(--primary)] transition-colors"
                   disabled={status === "loading"}
                 />
               </div>
               <motion.button
                 type="submit"
                 disabled={status === "loading"}
-                className="px-6 py-3 bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] rounded-xl text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="px-6 py-3 bg-[var(--highlight)] rounded-xl text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50"
                 whileHover={{ scale: status === "loading" ? 1 : 1.02 }}
                 whileTap={{ scale: status === "loading" ? 1 : 0.98 }}
               >
